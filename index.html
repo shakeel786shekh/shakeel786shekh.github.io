@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shakeel Shekh | Data Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0A0F1E;
+      --bg2: #0F1729;
+      --card: #111827;
+      --border: #1E2D45;
+      --teal: #00D4FF;
+      --teal-dim: rgba(0,212,255,0.12);
+      --teal-glow: rgba(0,212,255,0.25);
+      --green: #00FF88;
+      --white: #F0F4FF;
+      --muted: #8899AA;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2.5rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--teal);
+      letter-spacing: 0.05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6rem 2.5rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.85rem; color: var(--teal);
+      letter-spacing: 0.15em; margin-bottom: 1.25rem;
+    }
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .hero-name span { color: var(--teal); }
+
+    /* Terminal typing effect */
+    .terminal-box {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 0.7rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      color: var(--green);
+      margin-bottom: 1.75rem;
+      max-width: 600px;
+    }
+    .terminal-prompt { color: var(--teal); }
+    #typed-text { color: var(--green); }
+    .cursor {
+      display: inline-block; width: 2px; height: 1.1em;
+      background: var(--teal); vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .hero-desc {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 540px; margin-bottom: 2.25rem; line-height: 1.75;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px; font-weight: 600;
+      font-size: 0.9rem; text-decoration: none;
+      transition: all 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--teal); color: var(--bg);
+    }
+    .btn-primary:hover { background: #22DDFF; transform: translateY(-1px); box-shadow: 0 8px 24px var(--teal-glow); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-1px); }
+
+    /* TICKER */
+    .ticker-bar {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 0.6rem 0;
+    }
+    .ticker-inner {
+      display: flex; gap: 3rem;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker-item {
+      font-family: var(--font-mono);
+      font-size: 0.78rem; color: var(--muted);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .ticker-item .up { color: var(--green); }
+    .ticker-item .down { color: #FF6B6B; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* SECTIONS */
+    section { padding: 5rem 2.5rem; max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem; color: var(--teal);
+      letter-spacing: 0.2em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 700; margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .section-sub { color: var(--muted); margin-bottom: 3rem; max-width: 520px; }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+    .skill-card-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem; color: var(--teal);
+      letter-spacing: 0.1em; margin-bottom: 0.75rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag {
+      background: var(--teal-dim);
+      color: var(--teal);
+      font-size: 0.75rem; font-family: var(--font-mono);
+      padding: 0.25rem 0.6rem; border-radius: 4px;
+    }
+
+    /* PROJECTS */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      display: flex; flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--teal); opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { border-color: var(--teal); transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,212,255,0.1); }
+    .project-card:hover::before { opacity: 1; }
+    .project-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem; font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.25rem; flex: 1; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .project-links { display: flex; gap: 0.75rem; }
+    .project-link {
+      font-size: 0.82rem; font-family: var(--font-mono);
+      color: var(--teal); text-decoration: none;
+      display: flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--teal-dim); border-radius: 4px;
+      transition: background 0.2s;
+    }
+    .project-link:hover { background: var(--teal-dim); }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem 1.75rem;
+      display: grid; grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
+      transition: border-color 0.2s;
+    }
+    .exp-card:hover { border-color: var(--teal); }
+    .exp-role { font-family: var(--font-display); font-weight: 600; font-size: 1rem; }
+    .exp-company { color: var(--teal); font-size: 0.9rem; margin-top: 0.15rem; }
+    .exp-dates {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--muted); text-align: right; white-space: nowrap;
+      grid-row: 1; grid-column: 2;
+    }
+    .exp-desc {
+      color: var(--muted); font-size: 0.875rem;
+      margin-top: 0.6rem; grid-column: 1 / -1;
+      line-height: 1.65;
+    }
+
+    /* CERTS */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .cert-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .cert-card:hover { border-color: var(--teal); }
+    .cert-icon { font-size: 1.75rem; flex-shrink: 0; }
+    .cert-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .cert-by { color: var(--muted); font-size: 0.8rem; }
+
+    /* CONTACT */
+    .contact-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-inner { max-width: 1100px; margin: 0 auto; padding: 5rem 2.5rem; text-align: center; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 8px; color: var(--white);
+      text-decoration: none; font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* SCROLL REVEAL */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.2rem; }
+      section { padding: 3.5rem 1.25rem; }
+      .hero { padding: 5rem 1.25rem 2rem; }
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-dates { text-align: left; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      .ticker-inner { animation: none; }
+      .cursor { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">&gt; shakeel786shekh</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">// Data Analyst &amp; AI Automation Specialist</div>
+  <h1 class="hero-name">Shakeel<br/><span>Shekh</span></h1>
+  <div class="terminal-box">
+    <span class="terminal-prompt">$</span>
+    <span id="typed-text"></span>
+    <span class="cursor"></span>
+  </div>
+  <p class="hero-desc">
+    I turn raw data into actionable insights — building AI-powered trading systems,
+    financial dashboards, and automation pipelines using Python, Power BI, and Angel One SmartAPI.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-primary">View Projects →</a>
+    <a href="https://github.com/shakeel786shekh" target="_blank" class="btn btn-outline">GitHub Profile</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-inner">
+    <span class="ticker-item">NIFTY 50 <span class="up">▲ 24,350.75</span></span>
+    <span class="ticker-item">BANKNIFTY <span class="up">▲ 52,180.30</span></span>
+    <span class="ticker-item">Python <span class="up">★ Expert</span></span>
+    <span class="ticker-item">Power BI <span class="up">★ Advanced</span></span>
+    <span class="ticker-item">SQL <span class="up">★ Proficient</span></span>
+    <span class="ticker-item">VCP Scanner <span class="up">✓ Built</span></span>
+    <span class="ticker-item">Angel One API <span class="up">✓ Integrated</span></span>
+    <span class="ticker-item">NIFTY 50 <span class="up">▲ 24,350.75</span></span>
+    <span class="ticker-item">BANKNIFTY <span class="up">▲ 52,180.30</span></span>
+    <span class="ticker-item">Python <span class="up">★ Expert</span></span>
+    <span class="ticker-item">Power BI <span class="up">★ Advanced</span></span>
+    <span class="ticker-item">SQL <span class="up">★ Proficient</span></span>
+    <span class="ticker-item">VCP Scanner <span class="up">✓ Built</span></span>
+    <span class="ticker-item">Angel One API <span class="up">✓ Integrated</span></span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="reveal">
+    <div class="section-label">// 01 — Skills</div>
+    <h2 class="section-title">Technical Arsenal</h2>
+    <p class="section-sub">Tools and technologies I use to build data solutions.</p>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-title">LANGUAGES</div>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">MySQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">DATA TOOLS</div>
+      <div class="skill-tags">
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">MS Excel</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">VISUALIZATION</div>
+      <div class="skill-tags">
+        <span class="tag">Power BI</span>
+        <span class="tag">Recharts</span>
+        <span class="tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">FINANCE & APIs</div>
+      <div class="skill-tags">
+        <span class="tag">Angel One API</span>
+        <span class="tag">F&amp;O Analytics</span>
+        <span class="tag">TOTP Auth</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">AI & AUTOMATION</div>
+      <div class="skill-tags">
+        <span class="tag">Claude AI</span>
+        <span class="tag">Make.com</span>
+        <span class="tag">Obsidian</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">ACCOUNTING</div>
+      <div class="skill-tags">
+        <span class="tag">Tally ERP9</span>
+        <span class="tag">Audit</span>
+        <span class="tag">Financial Data</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="reveal">
+    <div class="section-label">// 02 — Projects</div>
+    <h2 class="section-title">Featured Work</h2>
+    <p class="section-sub">Real projects built with real market data and AI.</p>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-icon">🧠</div>
+      <div class="project-title">Trade With Brain</div>
+      <p class="project-desc">
+        Minervini-style AI-powered stock trading second brain. Detects VCP patterns,
+        Trend Templates, and breakouts using Angel One SmartAPI with auto-TOTP login
+        and CSV export to Obsidian vault.
+      </p>
+      <div class="project-tech">
+        <span class="tag">Python</span>
+        <span class="tag">Angel One API</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Obsidian</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/shakeel786shekh/trade-with-brain" target="_blank" class="project-link">⬡ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">📉</div>
+      <div class="project-title">NSE F&amp;O Market Tracker</div>
+      <p class="project-desc">
+        Real-time NSE options chain tracker fetching live NIFTY &amp; BANKNIFTY data.
+        Computes Black-Scholes Greeks (Delta, Gamma, Theta, Vega) with SmartAPI integration.
+      </p>
+      <div class="project-tech">
+        <span class="tag">Python</span>
+        <span class="tag">REST API</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">SciPy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/shakeel786shekh/nse-fo-tracker" target="_blank" class="project-link">⬡ GitHub</a>
+      </div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-icon">🍕</div>
+      <div class="project-title">Pizza Sales Dashboard</div>
+      <p class="project-desc">
+        End-to-end sales analytics project analyzing 48,000+ records. Built interactive
+        React/Recharts dashboard and multi-sheet Excel workbook with pivot tables and Power BI reports.
+      </p>
+      <div class="project-tech">
+        <span class="tag">Python</span>
+        <span class="tag">React</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Power BI</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/shakeel786shekh/pizza-sales-dashboard" target="_blank" class="project-link">⬡ GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="reveal">
+    <div class="section-label">// 03 — Experience</div>
+    <h2 class="section-title">Work History</h2>
+    <p class="section-sub">Roles where I built real analytical and financial expertise.</p>
+  </div>
+  <div class="exp-list">
+    <div class="exp-card reveal">
+      <div class="exp-role">Data Analyst & Field Sales Executive</div>
+      <div class="exp-company">MG Solutions Pvt Ltd</div>
+      <div class="exp-dates">Oct 2025 – Present</div>
+      <div class="exp-desc">
+        Analyzed sales data to identify trends and territory performance. Managed client acquisition
+        and achieved consistent targets through data-driven product demonstrations.
+      </div>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-role">GPay Sales Partner</div>
+      <div class="exp-company">Google Pay (Contract)</div>
+      <div class="exp-dates">Sept 2025</div>
+      <div class="exp-desc">
+        Promoted digital payment adoption among merchants using data-backed onboarding strategies.
+        Onboarded new merchants and resolved transaction queries.
+      </div>
+    </div>
+    <div class="exp-card reveal">
+      <div class="exp-role">Audit & Data Collection Associate</div>
+      <div class="exp-company">CA Jitendra Agrawal and Associates, Bhopal</div>
+      <div class="exp-dates">2016 – 2021</div>
+      <div class="exp-desc">
+        Conducted Gram Panchayat audits ensuring 100% regulatory compliance across 50+ accounts.
+        Managed large-scale income/expenditure data collection, validation, and financial reporting using Tally ERP9.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section>
+  <div class="reveal">
+    <div class="section-label">// 04 — Certifications</div>
+    <h2 class="section-title">Credentials</h2>
+  </div>
+  <div class="certs-grid reveal">
+    <div class="cert-card">
+      <div class="cert-icon">🏆</div>
+      <div>
+        <div class="cert-name">TCS Master Craft™ Data Plus</div>
+        <div class="cert-by">Tata Consultancy Services</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-name">Data Analysis Using Excel</div>
+        <div class="cert-by">Great Learning</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div>
+        <div class="cert-name">PGDCA</div>
+        <div class="cert-by">Makhan Lal Chaturvedi University</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📘</div>
+      <div>
+        <div class="cert-name">B.Com Honours</div>
+        <div class="cert-by">Govt. Thakur Ranmat Singh College, 2012</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner reveal">
+    <div class="section-label">// 05 — Contact</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p class="section-sub" style="margin: 0 auto 0; text-align:center;">
+      Open to Data Analyst roles and freelance projects. Let's build something together.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:shakeel786shekh@gmail.com" class="contact-link">📧 shakeel786shekh@gmail.com</a>
+      <a href="https://github.com/shakeel786shekh" target="_blank" class="contact-link">⬡ github.com/shakeel786shekh</a>
+      <a href="https://linkedin.com/in/YOUR_LINKEDIN" target="_blank" class="contact-link">in LinkedIn</a>
+      <a href="tel:9039070335" class="contact-link">📱 9039070335</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built by Shakeel Shekh · 2026 · Data Analyst & AI Automation Specialist · Rewa, MP</p>
+</footer>
+
+<script>
+  // Typing effect
+  const phrases = [
+    "python master_scanner.py --scan vcp",
+    "analyzing NSE options chain...",
+    "Power BI dashboard loading...",
+    "SELECT * FROM insights WHERE value > 0",
+    "Building AI trading systems...",
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typed-text');
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      el.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 38 : 68);
+  }
+  type();
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
